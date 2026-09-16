@@ -540,6 +540,7 @@ a { color: inherit; }
   object-fit: cover;
   display: block;
   border: 1px solid var(--gray2);
+  cursor: zoom-in;
 }
 .about-photos-grid {
   display: grid;

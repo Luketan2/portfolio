@@ -655,7 +655,11 @@ handleHash();
     img.src = site.photo;
     wrap.style.display = heroVisible ? 'flex' : 'none';
     const aboutImg = document.getElementById('about-profile-img');
-    if (aboutImg) { aboutImg.src = site.photo; aboutImg.style.display = 'block'; }
+    if (aboutImg) {
+      aboutImg.src = site.photo;
+      aboutImg.style.display = 'block';
+      aboutImg.onclick = () => openAboutLightbox([site.photo], 0);
+    }
     const navPhoto = document.getElementById('nav-photo');
     if (navPhoto) { navPhoto.src = site.photo; navPhoto.style.display = 'block'; }
   }
@@ -664,8 +668,9 @@ handleHash();
   if (cb) cb.checked = heroVisible;
   if (site.aboutPhotos && site.aboutPhotos.length) {
     const grid = document.getElementById('about-photos');
-    grid.innerHTML = site.aboutPhotos.map(src => `
-      <div class="about-photo-item" onclick="openAboutLightbox(${JSON.stringify(site.aboutPhotos)}, ${site.aboutPhotos.indexOf(src)})">
+    window._aboutPhotos = site.aboutPhotos.slice();
+    grid.innerHTML = site.aboutPhotos.map((src, i) => `
+      <div class="about-photo-item" onclick="openAboutLightbox(window._aboutPhotos, ${i})">
         <img src="${src}" alt="" loading="lazy" />
       </div>
     `).join('');
