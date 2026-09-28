@@ -350,12 +350,16 @@ a { color: inherit; }
 
 .detail-layout {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  /* minmax(0, …) stops wide content pushing the page past the screen edge */
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 3rem;
   padding: 2rem var(--pad) 4rem;
   max-width: 1200px;
+  margin: 0 auto;
   align-items: start;
 }
+/* Line the back button up with the centred layout on wide screens */
+#page-detail .back-btn { margin-left: max(0px, calc((100% - 1200px) / 2)); }
 
 .detail-left {
   position: sticky;
@@ -792,6 +796,21 @@ a { color: inherit; }
     gap: 1.5rem;
   }
   .detail-left { position: static; }
+}
+
+/* Side-by-side detail layout: fixed two-column gallery so span-2 items
+   can't add an extra column that overflows the screen */
+@media (min-width: 801px) {
+  .detail-right .media-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Tablets (iPad / iPad Pro) ────────────────────── */
+/* Touch screens between phone and desktop widths. The min-height keeps
+   landscape iPhones out, and the coarse pointer keeps desktops out. */
+@media (min-width: 801px) and (max-width: 1366px) and (min-height: 700px) and (pointer: coarse) {
+  /* Fill the screen instead of stopping at 1200px */
+  .detail-layout { max-width: none; gap: 2rem; }
+  #page-detail .back-btn { margin-left: 0; }
 }
 
 @media (max-width: 600px) {
