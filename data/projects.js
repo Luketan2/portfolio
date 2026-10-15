@@ -531,8 +531,16 @@ window.PROJECTS = [
         src: "images/mini-banksia/Screenshot 2026-09-11 081731.png"
       },
       {
+        type: "image",
+        src: "images/mini-banksia/IMG_2397.JPEG"
+      },
+      {
         type: "embed",
         src: "https://youtu.be/uer7qoB-ILY"
+      },
+      {
+        type: "embed",
+        src: "https://youtu.be/pGt595QQOVc"
       },
       {
         type: "embed",
