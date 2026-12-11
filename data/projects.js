@@ -546,6 +546,10 @@ window.PROJECTS = [
         type: "embed",
         src: "https://youtube.com/shorts/Z-N5uj96gbI?feature=share",
         span: 2
+      },
+      {
+        type: "embed",
+        src: "https://youtube.com/shorts/q0seduJyTp8?feature=share"
       }
     ],
     body: `
